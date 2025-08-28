@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Survey</title>
+  <style>
+    :root {
+      --teal: #0b8a8a;
+      --muted: #666;
+      --border: #d7d7d7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: #fff;
+      color: #222;
+      margin: 0;
+      padding: 24px;
+      line-height: 1.45;
+    }
+    .page {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+    .brand img {
+      width: 92px;
+      height: 92px;
+      object-fit: contain;
+      border-radius: 4px;
+      background: #c91414;
+    }
+    h1 {
+      color: var(--teal);
+      font-size: 32px;
+      margin: 10px 0 8px;
+    }
+    .intro {
+      color: var(--muted);
+      max-width: 56ch;
+      margin-bottom: 22px;
+    }
+    form {
+      display: grid;
+      gap: 18px;
+    }
+    .section-title {
+      color: var(--teal);
+      font-weight: 700;
+      margin: 10px 0 0;
+    }
+    .field-grid {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 10px 16px;
+      align-items: center;
+      max-width: 520px;
+    }
+    label { font-weight: 600; }
+    input[type="text"], input[type="email"], input[type="date"], select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font: inherit;
+    }
+    .option-row { display: flex; flex-wrap: wrap; gap: 16px; }
+    .option-row label { font-weight: 500; }
+    .option { display: inline-flex; align-items: center; gap: 8px; }
+    .checklist { display: grid; gap: 10px; margin-top: 4px; }
+    button[type="submit"] {
+      width: fit-content;
+      border: 1px solid var(--border);
+      background: #efefef;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button[type="submit"]:hover { filter: brightness(0.97); }
+    hr { border: none; border-top: 1px solid var(--border); margin: 6px 0 0; }
+    @media (max-width: 560px) {
+      .field-grid { grid-template-columns: 1fr; }
+      .brand { gap: 12px; }
+      .brand img { width: 72px; height: 72px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="brand">
+      <img alt="Murach logo placeholder" src="https://dummyimage.com/92x92/c91414/ffffff.png&text=M" />
+    </div>
+    <h1>Survey</h1>
+    <p class="intro">If you have a moment, we'd appreciate it if you would fill out this survey.</p>
+    <form action="#" method="post">
+      <div class="section-title">Your information:</div>
+      <div class="field-grid">
+        <label for="firstName">First Name</label>
+        <input id="firstName" name="firstName" type="text" required />
+        <label for="lastName">Last Name</label>
+        <input id="lastName" name="lastName" type="text" required />
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required />
+        <label for="dob">Date of Birth</label>
+        <input id="dob" name="dob" type="date" />
+      </div>
+      <div>
+        <div class="section-title">How did you hear about us?</div>
+        <div class="option-row" role="group" aria-label="How did you hear about us?">
+          <label class="option"><input type="radio" name="hear" value="search" checked /> Search engine</label>
+          <label class="option"><input type="radio" name="hear" value="word-of-mouth" /> Word of mouth</label>
+          <label class="option"><input type="radio" name="hear" value="social" /> Social Media</label>
+          <label class="option"><input type="radio" name="hear" value="other" /> Other</label>
+        </div>
+      </div>
+      <div>
+        <div class="section-title">Would you like to receive announcements about new CDs and special offers?</div>
+        <div class="checklist">
+          <label class="option"><input type="checkbox" name="likeThat" /> YES, I'd like that.</label>
+          <label class="option"><input type="checkbox" name="emailAnnouncements" /> YES, please send me email announcements.</label>
+        </div>
+      </div>
+      <div class="field-grid" style="max-width:420px;">
+        <label for="contactBy">Please contact me by:</label>
+        <select id="contactBy" name="contactBy">
+          <option>Email or postal mail</option>
+          <option>Email only</option>
+          <option>Postal mail only</option>
+        </select>
+      </div>
+      <div>
+        <button type="submit">Submit</button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
